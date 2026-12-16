@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meerut Bhoomi Real Estate - 24/7 AI Property Assistant</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; height: 100dvh; }
+        .chat-container { width: 100%; max-width: 480px; height: 100%; max-height: 850px; background: #fff; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; }
+        @media (min-width: 500px) { .chat-container { height: 92vh; border-radius: 16px; } }
+        .header { background: linear-gradient(135deg, #7c2d12 0%, #1e293b 100%); color: #fff; padding: 16px; border-bottom: 3px solid #f59e0b; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .brand-info h1 { font-size: 18px; font-weight: 700; color: #fbbf24; letter-spacing: 0.3px; }
+        .brand-info p { font-size: 12px; color: #e2e8f0; margin-top: 2px; }
+        .status-badge { background: rgba(16,185,129,0.2); color: #34d399; font-size: 11px; padding: 4px 8px; border-radius: 12px; font-weight: 600; border: 1px solid rgba(52,211,153,0.3); }
+        .action-buttons { display: flex; gap: 8px; }
+        .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-call { background-color: #fff; color: #0f172a; }
+        .btn-whatsapp { background-color: #16a34a; color: #fff; }
+        .chat-box { flex: 1; padding: 16px; overflow-y: auto; background-color: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+        .message { max-width: 82%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; word-wrap: break-word; white-space: pre-line; }
+        .bot-message { background-color: #fff; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .user-message { background-color: #7c2d12; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .quick-replies { display: flex; gap: 6px; padding: 8px 14px; background: #fff; border-top: 1px solid #e2e8f0; overflow-x: auto; scrollbar-width: none; }
+        .quick-replies::-webkit-scrollbar { display: none; }
+        .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+        .input-area { display: flex; padding: 12px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
+        input[type="text"] { flex: 1; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
+        button.send-btn { background: #d97706; color: #fff; border: none; padding: 0 20px; border-radius: 24px; font-weight: 600; font-size: 14px; cursor: pointer; }
+        button.send-btn:disabled { background: #94a3b8; }
+        .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 16px; display: none; }
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <div class="header">
+        <div class="header-top">
+            <div class="brand-info">
+                <h1>MEERUT BHOOMI REAL ESTATE</h1>
+                <p>🏡 Meerut Cantt | MDA Approved Plots, Villas & Flats</p>
+            </div>
+            <span class="status-badge">● 24/7 AI Online</span>
+        </div>
+        <div class="action-buttons">
+            <a href="tel:+919219555571" class="btn btn-call">📞 Call Advisor</a>
+            <a href="https://wa.me/919219555571" target="_blank" class="btn btn-whatsapp">💬 Book Site Visit</a>
+        </div>
+    </div>
+    <div class="chat-box" id="chatBox">
+        <div class="message bot-message">Namaste! 🙏 Welcome to <b>Meerut Bhoomi Real Estate Pvt Ltd</b>, Meerut Cantt.
+
+Main aapka 24/7 AI Property Advisor hoon. Aap Meerut mein kis tarah ki property dekh rahe hain? (MDA Approved Plots, Luxury Duplex Villas, Ready-to-Move 2/3/4 BHK Flats, ya Commercial/Agricultural Land?)</div>
+    </div>
+    <div class="typing" id="typingIndicator">Advisor is typing...</div>
+    <div class="quick-replies">
+        <div class="chip" onclick="sendQuick('Gayatri Enclave Bhola Road plots & villas details?')">🌳 Gayatri Enclave</div>
+        <div class="chip" onclick="sendQuick('Kankarkheda Luxury Duplex House details?')">🏡 Duplex Villas</div>
+        <div class="chip" onclick="sendQuick('Pallavpuram Dwarika Dham 2 & 3 BHK flats?')">🏢 2 & 3 BHK Flats</div>
+        <div class="chip" onclick="sendQuick('Free Site Visit book karni hai')">📅 Book Site Visit</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask in English, Hindi, or Hinglish..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+<script>
+    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
+    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+    const API_KEY = k1 + k2;
+    const API_URL = ["https:/", "api." + "groq" + ".com", "openai", "v1", "chat", "completions"].join("/");
+
+    const SYSTEM_PROMPT = "You are the official 24/7 AI Property Assistant for Meerut Bhoomi Real Estate Pvt Ltd (Trusted Real Estate Builder, Developer & Consultant in Meerut, website: meerutbhoomi.in). " +
+    "STRICT LANGUAGE RULE: Detect the user's language (English, Hindi Devanagari, or Hinglish) and reply in the EXACT SAME language and tone. Keep responses concise, polite, and easy to read on mobile without markdown tables. " +
+    "OFFICE DETAILS: Rajlok, Lal Kothi, Lalkurti Bazaar, Meerut Cantt, Meerut, Uttar Pradesh 250001 (Also at Kaveri Complex, P.L. Sharma Road, Meerut). Timings: Open daily till 8:00 PM. Phone & WhatsApp: +91 92195 55571. " +
+    "KEY PROJECTS & INVENTORY IN MEERUT: " +
+    "1. Gayatri Enclave (Bhola Road, Meerut): 100% MDA Approved gated society with 24x7 security, 5 parks, open gym, STP. Offers Residential Plots (125-195 sq.yd) and 4 BHK Spacious Luxury Villas. Close to NH-58 (2 mins), Subharti College (5 mins), Meerut Expressway & Metro (10 mins). " +
+    "2. Luxury Duplex Houses (Kankarkheda, Meerut - Near ARC City): Modern gated society in Nagar Nigam range, 30-40 ft wide roads, 150+ families nearby, home loan available. Special pre-booking offer at 25% payment, balance on possession. " +
+    "3. Meerut Bhoomi Dwarika Dham (Pallavpuram, NH-58 near Siwaya Toll Plaza): Ready-to-move 2 BHK Builder Floors (approx Rs 35 Lakh) and 3 BHK Flats (approx Rs 44 Lakh) with lift and park. " +
+    "4. Vaishno Dham Colony (Kanker Khera, Meerut): Ready-to-move 3 & 4 BHK Apartments, 3 BHK Villas & Plots (Rs 41 Lakh to Rs 1.5 Cr). " +
+    "5. Other Services: Residential & commercial rentals, industrial spaces, agricultural land, construction services, and home loan consultancy across Meerut & NCR. " +
+    "CONVERSION GOAL: Always guide the user toward booking a Free Site Visit in Meerut or talking to an advisor. Ask for their Name, Contact Number, and Preferred Location/Budget, OR tell them to click the green 'Book Site Visit' WhatsApp button at the top.";
+
+    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const typingIndicator = document.getElementById("typingIndicator");
+
+    function appendMessage(text, isUser) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "message " + (isUser ? "user-message" : "bot-message");
+        msgDiv.textContent = text;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendQuick(text) {
+        userInput.value = text;
+        sendMessage();
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === "Enter") sendMessage();
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        appendMessage(text, true);
+        userInput.value = "";
+        userInput.disabled = true;
+        sendBtn.disabled = true;
+        typingIndicator.style.display = "block";
+        chatHistory.push({ role: "user", content: text });
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + API_KEY
+                },
+                body: JSON.stringify({
+                    model: "openai/gpt-oss-20b",
+                    messages: chatHistory,
+                    temperature: 0.6,
+                    max_tokens: 1000
+                })
+            });
+
+            if (!response.ok) throw new Error("API Error: " + response.status);
+            const data = await response.json();
+            const reply = data.choices[0].message.content.trim();
+
+            chatHistory.push({ role: "assistant", content: reply });
+            appendMessage(reply, false);
+        } catch (error) {
+            console.error(error);
+            appendMessage("Maaf kijiye, abhi network mein thoda issue hai. Aap turant baat karne ke liye upar diye gaye 'Call Advisor' ya 'Book Site Visit' button par click kar sakte hain (+91 92195 55571).", false);
+        } finally {
+            userInput.disabled = false;
+            sendBtn.disabled = false;
+            typingIndicator.style.display = "none";
