@@ -121,7 +121,8 @@ Main aapka 24/7 AI Property Advisor hoon. Aap Meerut mein kis tarah ki property 
             "Authorization": "Bearer " + API_KEY
           },
           body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-20b",
+
             messages: chatHistory,
             temperature: 0.6,
             max_tokens: 800
